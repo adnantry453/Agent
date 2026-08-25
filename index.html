@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Admin Panel</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 240px;
+      height: 100vh;
+      background: #0f172a;
+      color: white;
+      padding: 25px 15px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .menu a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 14px 15px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      background: #2563eb;
+      color: white;
+    }
+
+    .main {
+      margin-left: 240px;
+      padding: 25px;
+    }
+
+    .topbar {
+      background: white;
+      padding: 18px 22px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .topbar h1 {
+      font-size: 24px;
+    }
+
+    .profile {
+      background: #2563eb;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .card h3 {
+      color: #64748b;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .card .number {
+      font-size: 30px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .content {
+      margin-top: 25px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .box h2 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      border: none;
+      background: #2563eb;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    @media (max-width: 900px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .sidebar {
+        width: 70px;
+        padding: 15px 8px;
+      }
+
+      .logo {
+        font-size: 14px;
+      }
+
+      .menu a {
+        font-size: 0;
+        text-align: center;
+      }
+
+      .menu a::first-letter {
+        font-size: 20px;
+      }
+
+      .main {
+        margin-left: 70px;
+        padding: 15px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar h1 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">MY PANEL</div>
+
+    <div class="menu">
+      <a href="#" class="active">🏠 Dashboard</a>
+      <a href="#">👤 Users</a>
+      <a href="#">📊 Analytics</a>
+      <a href="#">⚙️ Settings</a>
+      <a href="#">🚪 Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <div class="topbar">
+      <h1>Dashboard</h1>
+      <div class="profile">Admin</div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="cards">
+
+      <div class="card">
+        <h3>Total Users</h3>
+        <div class="number">1,250</div>
+      </div>
+
+      <div class="card">
+        <h3>Visitors</h3>
+        <div class="number">8,420</div>
+      </div>
+
+      <div class="card">
+        <h3>Orders</h3>
+        <div class="number">320</div>
+      </div>
+
+      <div class="card">
+        <h3>Revenue</h3>
+        <div class="number">$12,540</div>
+      </div>
+
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <div class="box">
+        <h2>Welcome to My Panel</h2>
+        <p>
+          Ye aapka apna custom admin dashboard hai.
+          Aap is mein users, orders, statistics aur
+          doosre features add kar sakte hain.
+        </p>
+
+        <button onclick="showMessage()">
+          Test Button
+        </button>
+      </div>
+
+      <div class="box">
+        <h2>Quick Actions</h2>
+
+        <button onclick="alert('Add User')">
+          Add User
+        </button>
+
+        <button onclick="alert('Settings')">
+          Settings
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function showMessage() {
+      alert("Your panel is working!");
+    }
+  </script>
+
+</body>
+</html>
